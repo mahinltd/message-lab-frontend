@@ -32,7 +32,10 @@ const fallbackContent: ServerContent = {
 
 async function fetchPublic<T>(path: string, fallback: T): Promise<T> {
   try {
-    const response = await fetch(`${API_URL}${path}`, { next: { revalidate: 60, tags: ["public-content"] } });
+    const response = await fetch(`${API_URL}${path}`, {
+      next: { revalidate: 60, tags: ["public-content"] },
+      signal: AbortSignal.timeout(5000),
+    });
     if (!response.ok) return fallback;
     const payload = await response.json() as { data?: T };
     return payload.data ?? fallback;
