@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 export function MetaDownloadLink() {
   return (
     <a
-      href="/downloads/MessageLab.apk"
+      href="/MessageLab.apk"
       download="MessageLab.apk"
       className="mt-8 block"
       onClick={() => trackMetaCustomEvent("apk_download", { asset_name: "MessageLab.apk" })}
